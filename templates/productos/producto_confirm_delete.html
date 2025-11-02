@@ -1,0 +1,17 @@
+{% extends 'productos/base.html' %}
+
+{% block title %}Eliminar Producto{% endblock %}
+{% block header %}Eliminar Producto{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <p>¿Seguro que deseas eliminar el producto <strong>{{ object.nombre }}</strong> ({{ object.sku }})?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Confirmar eliminación</button>
+            <a href="{% url 'productos:producto_list' %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
