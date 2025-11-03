@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block title %}Cliente{% endblock %}
+{% block content %}
+  <h2>{% if form.instance.pk %}Editar cliente{% else %}Nuevo cliente{% endif %}</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form|crispy }}
+    <a href="{% url 'clientes:cliente_list' %}" class="btn btn-secondary">Cancelar</a>
+  </form>
+{% endblock %}
